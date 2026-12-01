@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuesta de Sabor y Calidad | Deli Yuca</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: auto;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(25, 15, 10, 0.78), rgba(25, 15, 10, 0.85)), url('img/promo1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #2b1d12;
+            padding-bottom: 100px;
+        }
+
+        .barra-top {
+            background: linear-gradient(90deg, #d61f26, #b0171d);
+            color: #ffffff;
+            text-align: center;
+            padding: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid #f4b41a;
+        }
+
+        .contenedor-formulario {
+            max-width: 760px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .btn-volver {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #d61f26;
+            font-weight: 800;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-volver:hover {
+            transform: scale(1.05);
+        }
+
+        .tarjeta-encuesta {
+            background-color: #fffdf9;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 3px solid #f4b41a;
+        }
+
+        .banner-marca {
+            background: linear-gradient(135deg, #d61f26 0%, #991117 100%);
+            color: #ffffff;
+            padding: 35px 25px;
+            text-align: center;
+            border-bottom: 5px solid #f4b41a;
+        }
+
+        .tira-fotos-marca {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .tira-fotos-marca img {
+            width: 85px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid #f4b41a;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+            transition: transform 0.3s;
+        }
+
+        .tira-fotos-marca img:hover {
+            transform: scale(1.1) rotate(-2deg);
+        }
+
+        .badge-marca {
+            background-color: #f4b41a;
+            color: #2b1d12;
+            font-size: 0.8rem;
+            font-weight: 900;
+            padding: 5px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .banner-marca h1 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .banner-marca h1 span {
+            color: #f4b41a;
+        }
+
+        .banner-marca p {
+            font-size: 1.05rem;
+            color: #fff3f3;
+            margin-top: 6px;
+        }
+
+        .formulario-estetico {
+            padding: 35px 30px;
+        }
+
+        .campo-grupo {
+            margin-bottom: 26px;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #efe5d5;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .campo-grupo > label {
+            display: block;
+            font-weight: 800;
+            color: #d61f26;
+            margin-bottom: 14px;
+            font-size: 1.1rem;
+        }
+
+        /* CORREGIDO: se agregó input[type="tel"] para que el campo del número tenga estilo */
+        .campo-grupo input[type="text"],
+        .campo-grupo input[type="tel"],
+        .campo-grupo textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2d5c1;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: #fffcf7;
+            transition: all 0.2s;
+        }
+
+        .campo-grupo input[type="text"]:focus,
+        .campo-grupo input[type="tel"]:focus,
+        .campo-grupo textarea:focus {
+            outline: none;
+            border-color: #d61f26;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(214, 31, 38, 0.12);
+        }
+
+        .opciones-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .opciones-pills input[type="radio"] {
+            display: none;
+        }
+
+        .opciones-pills label {
+            background-color: #faf6ef;
+            border: 2px solid #e2d5c1;
+            color: #2b1d12;
+            padding: 11px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .opciones-pills label:hover {
+            border-color: #f4b41a;
+            background-color: #fff8e6;
+        }
+
+        .opciones-pills input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #d61f26, #b0171d);
+            border-color: #d61f26;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(214, 31, 38, 0.3);
+            transform: scale(1.03);
+        }
+
+        .btn-enviar-encuesta {
+            width: 100%;
+            background: linear-gradient(135deg, #25d366, #1da851);
+            color: #ffffff;
+            border: none;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            transition: transform 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-enviar-encuesta:hover {
+            transform: translateY(-3px) scale(1.01);
+        }
+
+        /* BOTÓN FLOTANTE SIEMPRE VISIBLE ABAJO A LA DERECHA */
+        .btn-flotante-enviar {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #ffffff;
+            border: 3px solid #ffffff;
+            padding: 15px 26px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+            z-index: 9999;
+            transition: transform 0.2s;
+        }
+
+        .btn-flotante-enviar:hover {
+            transform: scale(1.07);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="barra-top">
+        🥟 ¡Queremos escucharte! Ayúdanos a seguir siendo las mejores empanadas de yuca de La Romana 🇩🇴
+    </div>
+
+    <main class="contenedor-formulario">
+        <a href="index.html" class="btn-volver">← Volver a la Tienda Deli Yuca</a>
+
+        <div class="tarjeta-encuesta">
+            <header class="banner-marca">
+                <div class="tira-fotos-marca">
+                    <img src="img/promo1.jpg" alt="Deli Yuca La Romana">
+                    <img src="img/promo2.jpg" alt="Empanadas 100% Yuca">
+                    <img src="img/promo3.jpg" alt="Presentaciones Deli Yuca">
+                </div>
+                <span class="badge-marca">⭐ Encuesta de Satisfacción</span>
+                <h1>Deli <span>Yuca</span></h1>
+                <p>Cuéntanos qué te pareció el sabor, la textura y el relleno de tus empanadas</p>
+            </header>
+
+            <form id="formEncuesta" class="formulario-estetico">
+
+                <!-- 1. Nombre -->
+                <div class="campo-grupo">
+                    <label for="nombre">1. Tu Nombre (Opcional)</label>
+                    <input type="text" id="nombre" placeholder="Escribe tu nombre aquí...">
+                </div>
+
+                <!-- 2. Sabor probado -->
+                <div class="campo-grupo">
+                    <label>2. ¿Qué sabor de relleno probaste?</label>
+                    <div class="opciones-pills">
+                        <input type="radio" id="tipo-carne" name="tipo_sabor" value="Carne Molida" checked>
+                        <label for="tipo-carne">🥩 Carne Molida</label>
+
+                        <input type="radio" id="tipo-pollo" name="tipo_sabor" value="Pollo">
+                        <label for="tipo-pollo">🍗 Pollo</label>
+
+                        <input type="radio" id="tipo-queso" name="tipo_sabor" value="Queso">
+                        <label for="tipo-queso">🧀 Queso</label>
+
+                        <input type="radio" id="tipo-jyq" name="tipo_sabor" value="Jamón y Queso">
+                        <label for="tipo-jyq">🥪 Jamón y Queso</label>
+
+                        <input type="radio" id="tipo-mixto" name="tipo_sabor" value="Paquete Mixto">
+                        <label for="tipo-mixto">🍱 Paquete Mixto</label>
+                    </div>
+                </div>
+
+                <!-- 3. Calificación del Sabor (CORREGIDO: name="calif" para que coincida con el JS, y sin el id duplicado) -->
+                <div class="campo-grupo">
+                    <label>3. ¿Cómo estuvo el SABOR general?</label>
+                    <div class="opciones-pills">
+                        <input type="radio" id="sabor-5" name="calif" value="⭐⭐⭐⭐⭐ ¡Delicioso!" checked>
+                        <label for="sabor-5">😍 ¡Delicioso!</label>
+
+                        <input type="radio" id="sabor-4" name="calif" value="⭐⭐⭐⭐ Muy bueno">
+                        <label for="sabor-4">😋 Muy bueno</label>
+
+                        <input type="radio" id="sabor-3" name="calif" value="⭐⭐⭐ Puede mejorar">
+                        <label for="sabor-3">😐 Puede mejorar</label>
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label>4. ¿Qué te pareció la TEXTURA de la masa de yuca?</label>
+                    <div class="opciones-pills">
+                        <input type="radio" id="tex-1" name="textura" value="Crujiente perfecta" checked>
+                        <label for="tex-1">✨ Crujiente perfecta</label>
+
+                        <input type="radio" id="tex-2" name="textura" value="Un poco blanda">
+                        <label for="tex-2">🤏 Un poco blanda</label>
+
+                        <input type="radio" id="tex-3" name="textura" value="Un poco dura">
+                        <label for="tex-3">🧱 Un poco dura</label>
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label>5. ¿Cómo estuvo la CARNE o el RELLENO?</label>
+                    <div class="opciones-pills">
+                        <input type="radio" id="rel-1" name="relleno" value="Sazón y cantidad top" checked>
+                        <label for="rel-1">🥩 Sazón y cantidad top</label>
+
+                        <input type="radio" id="rel-2" name="relleno" value="Falta más relleno">
+                        <label for="rel-2">➕ Falta más relleno</label>
+
+                        <input type="radio" id="rel-3" name="relleno" value="Ajustar sazón">
+                        <label for="rel-3">🧂 Ajustar sazón</label>
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label>6. ¿De qué relleno te gustaría la próxima vez?</label>
+                    <div class="opciones-pills">
+                        <input type="radio" id="prox-1" name="proximo" value="Chicharrón / Cerdo" checked>
+                        <label for="prox-1">🥓 Chicharrón</label>
+
+                        <input type="radio" id="prox-2" name="proximo" value="Camarones">
+                        <label for="prox-2">🍤 Camarones</label>
+
+                        <input type="radio" id="prox-3" name="proximo" value="Pollo con Queso">
+                        <label for="prox-3">🍗🧀 Pollo c/ Queso</label>
+
+                        <input type="radio" id="prox-4" name="proximo" value="Res Desmechada">
+                        <label for="prox-4">🥩 Res Desmechada</label>
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="comentario">7. Comentario o sugerencia:</label>
+                    <textarea id="comentario" rows="3" placeholder="Escribe aquí tu opinión..."></textarea>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="telefonoDestino">8. Número de WhatsApp destino:</label>
+                    <input type="tel" id="telefonoDestino" value="8099969390">
+                </div>
+
+                <button type="submit" class="btn-enviar-encuesta">📲 Enviar Encuesta por WhatsApp</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- CORREGIDO: la clase ahora es btn-flotante-enviar, igual que en el CSS -->
+    <button type="button" onclick="enviarWA()" class="btn-flotante-enviar">📲 Enviar a WhatsApp</button>
+
+    <script>
+        // Devuelve el valor marcado de un grupo de radios; si no hay, "No indicó" (no se rompe)
+        function valorMarcado(nombre) {
+            const el = document.querySelector('input[name="' + nombre + '"]:checked');
+            return el ? el.value : 'No indicó';
+        }
+
+        function enviarWA() {
+            const nom  = document.getElementById('nombre').value.trim() || 'Cliente';
+            const sab  = valorMarcado('tipo_sabor');
+            const cal  = valorMarcado('calif');
+            const tex  = valorMarcado('textura');
+            const rel  = valorMarcado('relleno');
+            const prox = valorMarcado('proximo');
+            const com  = document.getElementById('comentario').value.trim() || 'Sin comentarios';
+
+            // Solo dígitos; si tiene 10 (809/829/849), se agrega el 1 de República Dominicana
+            let tel = document.getElementById('telefonoDestino').value.replace(/\D/g, '');
+            if (tel.length === 10) {
+                tel = '1' + tel;
+            }
+            if (!tel) {
+                tel = '18099969390';
+            }
+
+            // Mensaje con saltos de línea normales, codificado una sola vez
+            const msg = encodeURIComponent(
+                '📝 *ENCUESTA DELI YUCA*\n' +
+                '👤 *Cliente:* ' + nom + '\n' +
+                '🥟 *Probó:* ' + sab + '\n' +
+                '😍 *Sabor:* ' + cal + '\n' +
+                '✨ *Textura:* ' + tex + '\n' +
+                '🥩 *Relleno:* ' + rel + '\n' +
+                '🔥 *Próximo:* ' + prox + '\n' +
+                '💬 *Comentario:* ' + com
+            );
+
+            // CORREGIDO: https://wa.me/NUMERO?text=MENSAJE
+            window.open('https://wa.me/' + tel + '?text=' + msg, '_blank');
+        }
+
+        document.getElementById('formEncuesta').addEventListener('submit', function (e) {
+            e.preventDefault();
+            enviarWA();
+        });
+    </script>
+</body>
+</html>
