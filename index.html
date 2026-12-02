@@ -3,8 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deli Yuca La Romana | Empanadas 100% de Yuca</title>
+    <title>Deliyuca La Romana | Empanadas 100% de Yuca</title>
+    <link rel="icon" type="image/jpeg" href="img/images5.jpg">
     <link rel="stylesheet" href="estilos.css">
+
+    <!-- AJUSTES DE LA PORTADA (van después de estilos.css para que tengan prioridad) -->
+    <style>
+        .hero-inmersivo {
+            position: relative;
+            min-height: 560px;
+            background: linear-gradient(180deg, #f7f3ea 0%, #ffffff 100%);
+            text-align: center;
+        }
+        .hero-overlay { display: none; }
+        .hero-contenido {
+            position: relative;
+            z-index: 1;
+            padding: 30px 20px;
+        }
+        .logo-empresa {
+            display: block;
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            margin: 10px auto 15px;
+            border-radius: 24px;
+            filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.25));
+        }
+    </style>
 </head>
 <body>
 
@@ -13,12 +39,13 @@
         🎄 ¡Tomando pedidos especiales y de temporada! • Entregas en La Romana 🇩🇴
     </div>
 
-    <!-- PORTADA INMERSIVA CON LA FOTO DE NAVIDAD DE FONDO -->
+    <!-- PORTADA CON EL LOGO DE FONDO -->
     <header class="hero-inmersivo">
         <div class="hero-overlay"></div>
         <div class="contenedor hero-contenido">
             <span class="etiqueta-ubicacion">📍 ¡Llega a La Romana!</span>
-            <h1>Deli <span class="texto-rojo">Yuca</span></h1>
+            <img src="img/images5.jpg" alt="Deliyuca - La tradición de Doña Rosa" class="logo-empresa">
+            <h1 class="solo-lectores-h1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Deliyuca - La tradición de Doña Rosa</h1>
             <p class="subtitulo">Empanadas 100% de yuca • El sabor auténtico, ahora más cerca de ti.</p>
 
             <div class="precio-destacado">
@@ -37,14 +64,13 @@
         </div>
     </header>
 
-    <!-- PRESENTACIONES Y PAQUETES (Con precio dinámico en la esquina) -->
+    <!-- PRESENTACIONES Y PAQUETES -->
     <section id="paquetes" class="seccion">
         <div class="contenedor">
             <h2 class="titulo-seccion">Nuestras Presentaciones</h2>
             <p class="descripcion-seccion">Elige el tamaño ideal para compartir en familia, picaderas o eventos. ¡Todas al mismo precio!</p>
 
             <div class="grid-paquetes">
-                <!-- Paquete Grande -->
                 <article class="tarjeta-paquete">
                     <div class="esquina-precio">RD$ 300</div>
                     <div class="badge-tamaño verde">GRANDES</div>
@@ -54,7 +80,6 @@
                        target="_blank" rel="noopener" class="btn-pedir">Encargar Grandes</a>
                 </article>
 
-                <!-- Paquete Mediano -->
                 <article class="tarjeta-paquete destacada">
                     <div class="esquina-precio">RD$ 300</div>
                     <div class="badge-tamaño ambar">MEDIANAS ⭐</div>
@@ -64,7 +89,6 @@
                        target="_blank" rel="noopener" class="btn-pedir">Encargar Medianas</a>
                 </article>
 
-                <!-- Paquete Pequeño -->
                 <article class="tarjeta-paquete">
                     <div class="esquina-precio">RD$ 300</div>
                     <div class="badge-tamaño rojo">PEQUEÑAS</div>
@@ -77,7 +101,7 @@
         </div>
     </section>
 
-    <!-- GALERÍA DINÁMICA CON ESQUINA DE PRECIO Y DEMOSTRACIÓN -->
+    <!-- GALERÍA -->
     <section id="galeria" class="seccion-galeria">
         <div class="contenedor">
             <h2 class="titulo-seccion">Demostración y Promociones</h2>
@@ -111,7 +135,7 @@
         </div>
     </section>
 
-    <!-- BENEFICIOS DEL PRODUCTO -->
+    <!-- BENEFICIOS -->
     <section class="seccion-beneficios">
         <div class="contenedor">
             <h2 class="titulo-seccion verde-titulo">¿Por qué elegir Deli Yuca?</h2>
